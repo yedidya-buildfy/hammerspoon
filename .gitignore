@@ -1,0 +1,24 @@
+# Environment variables
+.env
+
+# API keys and sensitive config
+voice_typer_config.json
+
+# Node modules
+node_modules/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+/tmp/
+
+# macOS
+.DS_Store
+
+# Clipboard data
+clipboard.json
+
+# Hotkey usage stats
+hotkey_usage.json

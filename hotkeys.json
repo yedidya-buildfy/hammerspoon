@@ -1,0 +1,29 @@
+{
+  "voiceTyper" : {
+    "key" : "W",
+    "mods" : [
+      "alt"
+    ]
+  },
+  "clipboardManager" : {
+    "key" : "V",
+    "mods" : [
+      "cmd",
+      "alt"
+    ]
+  },
+  "screenRecorder" : {
+    "key" : "R",
+    "mods" : [
+      "cmd",
+      "alt"
+    ]
+  },
+  "convertLanguage" : {
+    "key" : "K",
+    "mods" : [
+      "cmd",
+      "alt"
+    ]
+  }
+}
