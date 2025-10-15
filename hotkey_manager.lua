@@ -12,7 +12,8 @@ local defaultConfig = {
   clipboardManager = { mods = {"cmd","alt"}, key = "V" },
   screenRecorder = { mods = {"cmd","alt"}, key = "R" },
   voiceTyper = { mods = {"alt"}, key = "W" },
-  voiceTyperHebrew = { mods = {"alt"}, key = "Q" }
+  voiceTyperHebrew = { mods = {"alt"}, key = "Q" },
+  localVoiceTyper = { mods = {"alt"}, key = "S" }
 }
 
 local function loadConfig()
@@ -75,7 +76,7 @@ local function loadUsageStats()
       return parsed
     end
   end
-  return { convertLanguage = 0, clipboardManager = 0, screenRecorder = 0, voiceTyper = 0, voiceTyperHebrew = 0 }
+  return { convertLanguage = 0, clipboardManager = 0, screenRecorder = 0, voiceTyper = 0, voiceTyperHebrew = 0, localVoiceTyper = 0 }
 end
 
 local function saveUsageStats(stats)
@@ -101,7 +102,7 @@ function M.getUsageStats()
 end
 
 function M.resetUsageStats()
-  saveUsageStats({ convertLanguage = 0, clipboardManager = 0, screenRecorder = 0, voiceTyper = 0, voiceTyperHebrew = 0 })
+  saveUsageStats({ convertLanguage = 0, clipboardManager = 0, screenRecorder = 0, voiceTyper = 0, voiceTyperHebrew = 0, localVoiceTyper = 0 })
 end
 
 local function buildManagerHTML(config, usageStats)
@@ -199,6 +200,18 @@ button.primary:hover{background:#3a8eef}
   <span class="usage-badge" id="usage_voicehe">0×</span>
 </div>
 
+<div class="hotkey-row">
+  <div class="hotkey-row-title">הקלדה קולית מקומית:</div>
+  <div class="hotkey-controls">
+    <label><input type="checkbox" class="checkbox" id="cmd_localvoice"> ⌘ Cmd</label>
+    <label><input type="checkbox" class="checkbox" id="alt_localvoice"> ⌥ Opt</label>
+    <label><input type="checkbox" class="checkbox" id="ctrl_localvoice"> ⌃ Ctrl</label>
+    <label><input type="checkbox" class="checkbox" id="shift_localvoice"> ⇧ Shift</label>
+    <input type="text" id="key_localvoice" maxlength="1" placeholder="S">
+  </div>
+  <span class="usage-badge" id="usage_localvoice">0×</span>
+</div>
+
 <div class="buttons">
 <button class="primary" onclick="saveHotkeys()">💾 שמור הגדרות</button>
 <button onclick="resetToDefaults()">🔄 אפס לברירת מחדל</button>
@@ -247,12 +260,20 @@ function loadCurrentConfig() {
   document.getElementById('shift_voicehe').checked = config.voiceTyperHebrew.mods.includes('shift');
   document.getElementById('key_voicehe').value = config.voiceTyperHebrew.key;
 
+  // Local Voice Typer
+  document.getElementById('cmd_localvoice').checked = config.localVoiceTyper.mods.includes('cmd');
+  document.getElementById('alt_localvoice').checked = config.localVoiceTyper.mods.includes('alt');
+  document.getElementById('ctrl_localvoice').checked = config.localVoiceTyper.mods.includes('ctrl');
+  document.getElementById('shift_localvoice').checked = config.localVoiceTyper.mods.includes('shift');
+  document.getElementById('key_localvoice').value = config.localVoiceTyper.key;
+
   // Usage stats
   document.getElementById('usage_convert').textContent = (usage.convertLanguage || 0) + '×';
   document.getElementById('usage_clip').textContent = (usage.clipboardManager || 0) + '×';
   document.getElementById('usage_recorder').textContent = (usage.screenRecorder || 0) + '×';
   document.getElementById('usage_voice').textContent = (usage.voiceTyper || 0) + '×';
   document.getElementById('usage_voicehe').textContent = (usage.voiceTyperHebrew || 0) + '×';
+  document.getElementById('usage_localvoice').textContent = (usage.localVoiceTyper || 0) + '×';
 }
 
 function getMods(prefix) {
@@ -285,6 +306,10 @@ function saveHotkeys() {
     voiceTyperHebrew: {
       mods: getMods('voicehe'),
       key: document.getElementById('key_voicehe').value.toUpperCase() || 'Q'
+    },
+    localVoiceTyper: {
+      mods: getMods('localvoice'),
+      key: document.getElementById('key_localvoice').value.toUpperCase() || 'S'
     }
   };
   
@@ -319,6 +344,7 @@ function resetStats() {
     document.getElementById('usage_recorder').textContent = '0×';
     document.getElementById('usage_voice').textContent = '0×';
     document.getElementById('usage_voicehe').textContent = '0×';
+    document.getElementById('usage_localvoice').textContent = '0×';
   } catch(e) {
     showStatus('✗ שגיאה באיפוס מונים', 'error');
   }

@@ -3,6 +3,7 @@ local hotkeyManager = require("hotkey_manager")
 local clipMan = require("clipboard_manager")
 local screenRecorder = require("screen_recorder")
 local voiceTyper = require("voice_typer")
+local localVoiceTyper = require("local_voice_typer_simple")
 
 local config = hotkeyManager.getConfig()
 
@@ -141,5 +142,23 @@ hs.hotkey.bind({"alt"}, "Q",
     voiceTyper.onKeyUp()
   end
 )
+
+-- Local Voice Typer - Real-time (Alt+S) - Hold to record
+hs.hotkey.bind(config.localVoiceTyper.mods, config.localVoiceTyper.key,
+  function()
+    hotkeyManager.incrementUsage('localVoiceTyper')
+    localVoiceTyper.onKeyDown()
+  end,
+  function()
+    localVoiceTyper.onKeyUp()
+  end
+)
+
+-- Cleanup on reload/exit
+hs.shutdownCallback = function()
+  print("🧹 Hammerspoon shutting down - cleaning up...")
+  voiceTyper.cleanup()
+  localVoiceTyper.cleanup()
+end
 
 hs.alert.show("✓ קיצורי דרך נטענו")
