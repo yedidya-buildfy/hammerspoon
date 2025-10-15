@@ -19,10 +19,22 @@
       "alt"
     ]
   },
+  "voiceTyperHebrew" : {
+    "key" : "A",
+    "mods" : [
+      "alt"
+    ]
+  },
   "convertLanguage" : {
     "key" : "K",
     "mods" : [
       "cmd",
+      "alt"
+    ]
+  },
+  "localVoiceTyper" : {
+    "key" : "S",
+    "mods" : [
       "alt"
     ]
   }

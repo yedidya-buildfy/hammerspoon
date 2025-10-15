@@ -84,6 +84,20 @@ def transcribe_with_assemblyai(audio_path, api_key, language="en"):
     except Exception as e:
         return None, f"AssemblyAI error: {e}"
 
+def load_env_file(env_path):
+    """Load environment variables from .env file"""
+    env_vars = {}
+    try:
+        with open(env_path, 'r') as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith('#') and '=' in line:
+                    key, value = line.split('=', 1)
+                    env_vars[key.strip()] = value.strip()
+    except Exception:
+        pass
+    return env_vars
+
 def main():
     if len(sys.argv) < 3:
         print("ERROR|Missing arguments", flush=True)
@@ -93,9 +107,12 @@ def main():
     audio_path = sys.argv[2]
     language = sys.argv[3] if len(sys.argv) > 3 else "en"  # Default to English
 
-    # Load API keys from environment variables
-    groq_key = os.environ.get('GROQ_API_KEY')
-    assemblyai_key = os.environ.get('ASSEMBLYAI_API_KEY')
+    # Try to load from .env file first
+    env_path = os.path.expanduser("~/.hammerspoon/.env")
+    env_vars = load_env_file(env_path)
+
+    groq_key = env_vars.get('GROQ_API_KEY') or os.environ.get('GROQ_API_KEY')
+    assemblyai_key = env_vars.get('ASSEMBLYAI_API_KEY') or os.environ.get('ASSEMBLYAI_API_KEY')
 
     # Fallback to config file if env vars not set
     if not groq_key or not assemblyai_key:

@@ -7,6 +7,9 @@ voice_typer_config.json
 # Node modules
 node_modules/
 
+# Whisper.cpp binaries and models
+whisper/
+
 # Logs
 *.log
 

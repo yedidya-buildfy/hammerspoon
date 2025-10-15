@@ -18,24 +18,6 @@ local audioMonitorScript = os.getenv("HOME") .. "/.hammerspoon/audio_level_monit
 local configPath = os.getenv("HOME") .. "/.hammerspoon/voice_typer_config.json"
 local audioPath = "/tmp/voice_input.wav"
 
--- Load environment variables from .env file
-local function loadEnv()
-  local envPath = os.getenv("HOME") .. "/.hammerspoon/.env"
-  local f = io.open(envPath, "r")
-  if f then
-    for line in f:lines() do
-      local key, value = line:match("^([^=]+)=(.+)$")
-      if key and value then
-        os.setenv(key, value)
-      end
-    end
-    f:close()
-  end
-end
-
--- Load .env on module load
-loadEnv()
-
 ------------------------------------------------------------
 -- Minimal Wave Visualization Indicator
 ------------------------------------------------------------
